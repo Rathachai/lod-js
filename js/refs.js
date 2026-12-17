@@ -15,6 +15,8 @@
     skos: ["SKOS Reference", "https://www.w3.org/TR/skos-reference/"],
     rfc3986: ["RFC 3986 (URI)", "https://www.rfc-editor.org/rfc/rfc3986"],
     rfc3987: ["RFC 3987 (IRI)", "https://www.rfc-editor.org/rfc/rfc3987"],
+    sparql: ["SPARQL 1.1 Query Language", "https://www.w3.org/TR/sparql11-query/"],
+    sparqlEnt: ["SPARQL 1.1 Entailment Regimes", "https://www.w3.org/TR/sparql11-entailment/"],
     cool: ["Cool URIs for the Semantic Web", "https://www.w3.org/TR/cooluris/"]
   };
   function html(keys) {

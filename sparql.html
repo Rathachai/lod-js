@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semantic Web Lab · SPARQL Queries</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="sh-logo" href="index.html" aria-label="Semantic Web Lab">
+    <img src="assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain">
+  </a>
+  <div class="sh-title">
+    <a class="sh-hub" href="index.html">Semantic Web Lab</a>
+    <span class="sh-sep">/</span><span class="sh-section">SPARQL</span>
+    <span class="sh-sep">/</span><span class="sh-page" id="hdrPage">SPARQL Queries</span>
+  </div>
+  <nav class="sh-nav"><a href="uri.html">URIs</a><a href="triples.html">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a><a href="sparql.html" class="cur">SPARQL</a></nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>SPARQL <span>Queries</span></h1>
+    <p class="lead">SPARQL is the query language of the Semantic Web. A query is a <b>graph pattern</b> with variables; the engine finds every place in the graph that fits. Chain patterns to follow paths of 2 or 3 hops. Then switch <b>RDFS</b> and <b>OWL</b> inference on and off to see which questions the plain data simply cannot answer.</p>
+  </section>
+
+  <div class="nav" id="lessonNav" role="tablist" aria-label="Challenges"></div>
+
+  <div class="lab" id="lab">
+    <div class="col-left">
+      <section class="card lesson">
+        <div class="st-head"><span class="st-n" id="lsNum">1</span><h2 class="st-t" id="lsTitle"></h2></div>
+        <div class="st-why" id="lsBody"></div>
+        <div class="task" id="taskBox" hidden>
+          <div class="goal-title">Challenge <span id="taskBadge" class="badge"></span></div>
+          <div class="q" id="taskText"></div>
+          <div class="chk-msg" id="chkMsg"></div>
+          <div class="goal-actions">
+            <button class="btn ghost" id="hintBtn">Hint</button>
+            <button class="btn ghost" id="solBtn">Show solution</button>
+          </div>
+          <div class="hint" id="hintText" hidden></div>
+          <div class="chip-box" id="chipBox" hidden><div class="small" style="margin:8px 0 6px">Click a piece to add it to your query. <b>Not all of them belong</b>: pick the ones that answer the question.</div><div class="chip-list" id="chipList"></div></div>
+        </div>
+      </section>
+
+      <section class="card editor">
+        <div class="card-row">
+          <h3 class="card-t">SPARQL query</h3>
+          <div class="tools"><button class="btn ghost" id="resetBtn">Reset query</button></div>
+        </div>
+        <div class="code-wrap q">
+          <pre class="hl" id="qHl" aria-hidden="true"></pre>
+          <textarea id="qIn" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SPARQL query"></textarea>
+        </div>
+        <div class="status" id="qStatus" role="status"></div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-t">Results <span class="badge" id="rowCount">0</span></h3>
+        <div class="tbl-wrap" style="max-height:300px"><table class="tbl res-tbl" id="resTbl"><thead></thead><tbody></tbody></table></div>
+        <p class="cmp-note" id="cmpNote"></p>
+        <p class="small" style="margin-bottom:0">Click a row to highlight, in purple, the triples that produced it.</p>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card graph-card">
+        <div class="gbar">
+          <h3 class="card-t">The graph</h3>
+          <div class="gb-grp"><span class="inf-sw" title="Add inferred triples before querying"><label><input type="checkbox" id="swRdfs"> RDFS</label><label><input type="checkbox" id="swOwl"> OWL</label></span></div>
+          <div class="gb-grp"><div class="seg" id="viewSeg" role="group" aria-label="Show"><button data-v="all" class="on">All</button><button data-v="q" title="Highlight the triples the query matched, fade the rest">Query</button><button data-v="m" title="Show only the triples the query matched">Matches</button></div><button class="btn ghost" id="relayout" title="Re-layout the graph">↻</button></div>
+        </div>
+        <div id="svg-body" class="panel-body"></div>
+        <div class="legend">
+          <span><i class="lg res"></i>Individual</span><span><i class="lg cls"></i>Class</span><span><i class="lg prop"></i>Property</span><span><i class="lg lit"></i>Literal</span>
+          <span><i class="lg pr" style="border-top-color:#999"></i>In the data</span><span><i class="lg inf"></i>Inferred</span><span><i class="lg hl"></i>Matched by the query</span>
+        </div>
+      </section>
+      <section class="card">
+        <details class="data" open>
+          <summary>The data for this challenge (Turtle)</summary>
+          <pre class="snip data-pre" id="dataPre"></pre>
+        </details>
+        <details class="data inf-data" open>
+          <summary>Inferred triples <span class="badge" id="infCount">0</span></summary>
+          <p class="small" id="infNote" style="margin:6px 0 4px"></p>
+          <pre class="snip data-pre" id="infPre"></pre>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a href="https://rathachai.creatier.pro/">Rathachai Chawuthai</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://github.com/SAIG-KMITL">SAIG Lab</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://www.ce.kmitl.ac.th/">KMITL CE</a>
+  <span class="sf-sep">&middot;</span>
+  <span>Powered by Claude</span>
+</footer>
+
+<script src="https://d3js.org/d3.v3.min.js"></script>
+<script src="js/turtle.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/reasoner.js"></script>
+<script src="js/sparqlengine.js"></script>
+<script src="js/sparql.js"></script>
+</body>
+</html>

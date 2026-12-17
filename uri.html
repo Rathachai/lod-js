@@ -18,7 +18,7 @@
     <span class="sh-sep">/</span><span class="sh-section">Foundations</span>
     <span class="sh-sep">/</span><span class="sh-page" id="hdrPage">URIs &amp; Vocabularies</span>
   </div>
-  <nav class="sh-nav"><a href="uri.html" class="cur">URIs</a><a href="triples.html">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a></nav>
+  <nav class="sh-nav"><a href="uri.html" class="cur">URIs</a><a href="triples.html">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a><a href="sparql.html">SPARQL</a></nav>
 </header>
 
 <main class="wrap narrow" id="top">
@@ -27,7 +27,7 @@
     <p class="lead">Before writing any triple, we need <b>names</b>. In the Semantic Web every thing, every relation and every class is named by a URI, so that data from different places can be joined. This page explains what a URI is, how Turtle abbreviates it, how namespaces end in <code>/</code> or <code>#</code>, and which ready-made vocabularies you can reuse.</p>
   </section>
   <div class="nav" id="secNav">
-    <a href="#s1">1 · What is a URI?</a><a href="#s2">2 · Shorthand</a><a href="#s3">3 · Slash or hash?</a><a href="#s4">4 · Known vocabularies</a>
+    <a href="#s1">1 · What is a URI?</a><a href="#s2">2 · Shorthand</a><a href="#s3">3 · Slash or hash?</a><a href="#s4">4 · Known vocabularies</a><a href="#s5">5 · Quiz</a>
   </div>
 
   <section class="card sec" id="s1">
@@ -134,6 +134,15 @@ ex:alice   <span class="dim">is exactly</span>   <span class="t-iri">&lt;http://
     </div>
     <div class="tbl-wrap" style="max-height:none"><table class="tbl vocab" id="vTbl"><thead><tr><th>Prefix</th><th>Namespace</th><th>Ends</th><th>Used for</th><th>Example terms</th><th></th></tr></thead><tbody></tbody></table></div>
     <p class="small" style="margin-top:10px">The <code>ex:</code> prefix used in these lessons points to <code>http://example.org/</code>, a domain reserved for examples. For real data, use a domain you control.</p>
+  </section>
+
+  <section class="card sec" id="s5">
+    <div class="st-head"><span class="st-n">5</span><h2 class="st-t">Quiz: find the right name</h2></div>
+    <div class="st-why">
+      <p>You know the <i>idea</i> you want to express. Which prefixed name from a real vocabulary says it? The term shown may not match the real name exactly (<code>knows</code>, <code>label</code>…). Keep choosing until you get it right: wrong answers are crossed out and show what they would expand to. Only a correct answer on the <b>first try</b> scores.</p>
+      <p class="ref"><b>Ref:</b> <a href="https://prefix.cc/" target="_blank" rel="noopener">prefix.cc</a> · <a href="https://lov.linkeddata.es/" target="_blank" rel="noopener">Linked Open Vocabularies (LOV)</a></p>
+    </div>
+    <div class="mcq" id="mcq"></div>
   </section>
 </main>
 

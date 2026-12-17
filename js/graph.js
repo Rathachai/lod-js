@@ -19,7 +19,8 @@
       g.nodes.push(predNode);
       g.links.push({ source: subjNode, target: predNode, weight: 1 });
       g.links.push({ source: predNode, target: objNode, weight: 1 });
-      g.triples.push({ s: subjNode, p: predNode, o: objNode, inf: !!t.inf, box: t.box });
+      g.triples.push({ s: subjNode, p: predNode, o: objNode, inf: !!t.inf, box: t.box, hl: !!t.hl, dim: !!t.dim });
+      if (t.hl) { subjNode.hl = true; objNode.hl = true; }
     });
     g.nodes.forEach(function (n) { // keep earlier positions so the layout doesn't jump
       var q = prevPos[n.id];
@@ -55,15 +56,15 @@
     return { w: Math.max(300, node.clientWidth), h: Math.max(300, node.clientHeight) };
   }
 
-  var lastTriples = [];
-  function render(triples, resized) {
-    lastTriples = triples;
+  var lastTriples = [], lastEmpty;
+  function render(triples, resized, emptyMsg) {
+    lastTriples = triples; lastEmpty = emptyMsg;
     // remember positions
     if (graph) graph.nodes.forEach(function (n) { if (n.x != null) prevPos[n.id] = { x: n.x, y: n.y }; });
     container.selectAll("*").remove();
     var sz = size();
     if (!triples.length) {
-      container.append("div").attr("class", "empty-msg").text("No triples yet. Build one on the left to see the graph.");
+      container.append("div").attr("class", "empty-msg").text(emptyMsg || "No triples yet. Build one on the left to see the graph.");
       force.stop(); graph = null; return;
     }
     svg = container.append("svg").attr("viewBox", "0 0 " + sz.w + " " + sz.h).attr("preserveAspectRatio", "xMidYMid meet");
@@ -71,25 +72,26 @@
     graph = triplesToGraph(triples, prevPos);
     graph.raw = triples;
     graph.nodes.forEach(measure);
+    var anyHl = triples.some(function (t) { return t.hl; });
 
     // ==================== Marker ====================
-    svg.append("svg:defs").selectAll("marker").data(["end", "end-inf", "end-tbox"]).enter().append("svg:marker")
-      .attr("id", String).attr("class", function (d) { return d === "end" ? "" : d === "end-inf" ? "inf" : "tbox"; }).attr("viewBox", "0 -5 10 10").attr("refX", 10).attr("refY", 0)
+    svg.append("svg:defs").selectAll("marker").data(["end", "end-inf", "end-tbox", "end-hl"]).enter().append("svg:marker")
+      .attr("id", String).attr("class", function (d) { return d === "end" ? "" : d === "end-inf" ? "inf" : d === "end-hl" ? "hl" : "tbox"; }).attr("viewBox", "0 -5 10 10").attr("refX", 10).attr("refY", 0)
       .attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
       .append("svg:polyline").attr("points", "0,-5 10,0 0,5");
 
     // ==================== Links ====================
     var links = svg.selectAll(".link").data(graph.triples).enter().append("path")
-      .attr("marker-end", function (d) { return d.inf ? "url(#end-inf)" : d.box === "t" ? "url(#end-tbox)" : "url(#end)"; })
-      .attr("class", function (d) { return "link" + (d.inf ? " inf" : d.box === "t" ? " tbox" : ""); });
+      .attr("marker-end", function (d) { return d.hl ? "url(#end-hl)" : d.inf ? "url(#end-inf)" : d.box === "t" ? "url(#end-tbox)" : "url(#end)"; })
+      .attr("class", function (d) { return "link" + (d.inf ? " inf" : d.box === "t" ? " tbox" : "") + (d.hl ? " hl" : "") + (d.dim ? " gdim" : ""); });
 
     // ==================== Predicate labels ====================
     var linkTexts = svg.selectAll(".link-text").data(graph.triples).enter().append("text")
-      .attr("class", function (d) { return "link-text" + (d.inf ? " inf" : d.box === "t" ? " tbox" : ""); }).text(function (d) { return d.p.label; });
+      .attr("class", function (d) { return "link-text" + (d.inf ? " inf" : d.box === "t" ? " tbox" : "") + (d.hl ? " hl" : "") + (d.dim ? " gdim" : ""); }).text(function (d) { return d.p.label; });
 
     // ==================== Nodes ====================
     var nodeData = filterNodesByType(graph.nodes, "node");
-    var nodes = svg.selectAll(".nodeg").data(nodeData).enter().append("g").attr("class", "nodeg").call(force.drag);
+    var nodes = svg.selectAll(".nodeg").data(nodeData).enter().append("g").attr("class", function (d) { return "nodeg" + (anyHl && !d.hl ? " gdim" : ""); }).call(force.drag);
     nodes.each(function (d) {
       var g = d3.select(this);
       if (d.kind === "lit") g.append("rect").attr("class", "node lit").attr("rx", 4).attr("height", LIT_H).attr("y", -LIT_H / 2).attr("width", d.w).attr("x", -d.w / 2);
@@ -97,7 +99,7 @@
       g.append("title").text(d.label);
     });
     var nodeTexts = svg.selectAll(".node-text").data(nodeData).enter().append("text")
-      .attr("class", function (d) { return "node-text" + (d.kind === "lit" ? " lit" : ""); })
+      .attr("class", function (d) { return "node-text" + (d.kind === "lit" ? " lit" : "") + (anyHl && !d.hl ? " gdim" : ""); })
       .text(function (d) { return d.label; });
 
     // ==================== Force ====================
@@ -127,7 +129,7 @@
   }
 
   if (el0) init(el0);
-  return { init: init, render: render, relayout: function () { prevPos = {}; graph = null; render(lastTriples); } };
+  return { init: init, render: render, relayout: function () { prevPos = {}; graph = null; render(lastTriples, false, lastEmpty); } };
   }
   var def = create();
   root.Graph = { create: create, init: def.init, render: def.render, relayout: def.relayout };

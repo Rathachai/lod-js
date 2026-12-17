@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semantic Web Lab · Triples</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="sh-logo" href="index.html" aria-label="Semantic Web Lab">
+    <img src="assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain">
+  </a>
+  <div class="sh-title">
+    <a class="sh-hub" href="index.html">Semantic Web Lab</a>
+    <span class="sh-sep">/</span><span class="sh-section">RDF &amp; Turtle</span>
+    <span class="sh-sep">/</span><span class="sh-page" id="hdrPage">Triples</span>
+  </div>
+  <nav class="sh-nav"><a href="uri.html">URIs</a><a href="triples.html" class="cur">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a></nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>Semantic Web <span>Lab</span></h1>
+    <p class="lead">Facts on the web can be written as <b>triples</b>: <i>subject – predicate – object</i>. Drop terms into the three slots, or write <b>Turtle</b> by hand, and watch the knowledge graph appear. Work through the lessons in order, or jump to the sandbox.</p>
+  </section>
+
+  <div class="nav" id="lessonNav" role="tablist" aria-label="Lessons"></div>
+
+  <div class="lab" id="lab">
+    <!-- LEFT: lesson + builder + editor -->
+    <div class="col-left">
+      <section class="card lesson">
+        <div class="st-head"><span class="st-n" id="lsNum">1</span><h2 class="st-t" id="lsTitle"></h2></div>
+        <div class="st-why" id="lsBody"></div>
+        <div class="goal-box" id="goalBox" hidden>
+          <div class="goal-title">Goal <span id="goalStatus" class="badge"></span></div>
+          <ul id="goalList"></ul>
+          <div class="goal-actions">
+            <button class="btn ghost" id="hintBtn">Hint</button>
+            <button class="btn ghost" id="solBtn">Show solution</button>
+          </div>
+          <div class="hint" id="hintText" hidden></div>
+        </div>
+      </section>
+
+      <section class="card builder" id="builderCard">
+        <h3 class="card-t">1 · Build a triple</h3>
+        <p class="small">Drag a term into a slot (or just click it). Subjects and objects are <b>things</b>, predicates are <b>relations</b>, and objects can also be <b>values</b>.</p>
+        <div class="slots">
+          <div class="slot-wrap"><span class="slot-label s">Subject</span><div class="slot" data-slot="s" tabindex="0"><span class="ph">drop here</span></div></div>
+          <div class="slot-wrap"><span class="slot-label p">Predicate</span><div class="slot" data-slot="p" tabindex="0"><span class="ph">drop here</span></div></div>
+          <div class="slot-wrap"><span class="slot-label o">Object</span><div class="slot" data-slot="o" tabindex="0"><span class="ph">drop here</span></div></div>
+          <button class="btn primary add" id="addBtn" disabled>Add triple ↓</button>
+        </div>
+        <div class="preview" id="preview" aria-live="polite"></div>
+        <div class="palette" id="palette"></div>
+        <details class="custom">
+          <summary>+ Make your own term</summary>
+          <div class="custom-row">
+            <input id="cText" type="text" placeholder="e.g. ex:Dave  or  Dave" aria-label="Term text">
+            <select id="cKind" aria-label="Term kind">
+              <option value="res">Thing (resource)</option>
+              <option value="prop">Relation (predicate)</option>
+              <option value="lit">Value (literal)</option>
+            </select>
+            <button class="btn" id="cAdd">Add to palette</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="card editor">
+        <div class="card-row">
+          <h3 class="card-t">2 · Turtle</h3>
+          <div class="tools">
+            <select id="exampleSel" aria-label="Load example"><option value="">Load example…</option></select>
+            <button class="btn ghost" id="resetBtn">Reset</button>
+          </div>
+        </div>
+        <p class="small">This is the source of truth. Type here too: the graph updates as you write.</p>
+        <div class="code-wrap">
+          <pre class="hl" id="hl" aria-hidden="true"></pre>
+          <textarea id="ttl" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Turtle editor"></textarea>
+        </div>
+        <div class="status" id="status" role="status"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT: graph -->
+    <div class="col-right">
+      <section class="card graph-card">
+        <div class="card-row">
+          <h3 class="card-t">3 · Graph</h3>
+          <div class="tools">
+            <label class="chk"><input type="checkbox" id="fullIri"> Full IRIs</label>
+            <button class="btn ghost" id="relayout">Re-layout</button>
+          </div>
+        </div>
+        <div id="svg-body" class="panel-body"></div>
+        <div class="legend">
+          <span><i class="lg res"></i>Resource (IRI)</span>
+          <span><i class="lg bn"></i>Blank node</span>
+          <span><i class="lg lit"></i>Literal value</span>
+          <span><i class="lg pr"></i>Predicate</span>
+          <span class="dim">Drag nodes to move them</span>
+        </div>
+      </section>
+      <section class="card">
+        <h3 class="card-t">Triples <span class="badge" id="tripleCount">0</span></h3>
+        <div class="tbl-wrap"><table class="tbl" id="tripleTbl"><thead><tr><th class="s">Subject</th><th class="p">Predicate</th><th class="o">Object</th></tr></thead><tbody></tbody></table></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a href="https://rathachai.creatier.pro/">Rathachai Chawuthai</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://github.com/SAIG-KMITL">SAIG Lab</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://www.ce.kmitl.ac.th/">KMITL CE</a>
+  <span class="sf-sep">&middot;</span>
+  <span>Powered by Claude</span>
+</footer>
+
+<script src="https://d3js.org/d3.v3.min.js"></script>
+<script src="js/turtle.js"></script>
+<script src="js/refs.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

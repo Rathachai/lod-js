@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semantic Web Lab · Linked Data</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="sh-logo" href="../index.html" aria-label="Semantic Web Lab">
+    <img src="../assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain">
+  </a>
+  <div class="sh-title">
+    <a class="sh-hub" href="../index.html">Semantic Web Lab</a>
+    <span class="sh-sep">/</span><span class="sh-section">Publishing</span>
+    <span class="sh-sep">/</span><span class="sh-page" id="hdrPage">Why reuse?</span>
+  </div>
+  <nav class="sh-nav"><a href="uri.html">URIs</a><a href="triples.html">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a><a href="sparql.html">SPARQL</a><a href="linked-data.html" class="cur">Linked Data</a></nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <h1>Linked Data: <span>Publish Your Own RDF</span></h1>
+    <p class="lead">Making RDF is easy; making RDF that <b>other people's data and tools understand</b> is the real goal. The rule of thumb: <b>reuse</b> existing vocabularies, <b>extend</b> them only where needed, and <b>link</b> your things to well-known ones.</p>
+  </section>
+
+  <div class="nav" id="lessonNav" role="tablist" aria-label="Lessons"></div>
+
+  <div class="lab" id="lab">
+    <div class="col-left">
+      <section class="card lesson">
+        <div class="st-head"><span class="st-n" id="lsNum">1</span><h2 class="st-t" id="lsTitle"></h2></div>
+        <div class="st-why" id="lsBody"></div>
+      </section>
+      <section class="card" id="widgetCard">
+        <h3 class="card-t" id="wTitle">Try it</h3>
+        <div id="widget"></div>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <section class="card graph-card">
+        <div class="card-row">
+          <h3 class="card-t">Graph</h3>
+          <div class="tools"><button class="btn ghost" id="relayout" title="Re-layout the graph">&#8635;</button></div>
+        </div>
+        <div id="svg-body" class="panel-body"></div>
+        <div class="legend">
+          <span><i class="lg res"></i>Individual</span><span><i class="lg cls"></i>Class</span><span><i class="lg lit"></i>Literal</span><span><i class="lg inf"></i>Inferred</span>
+        </div>
+      </section>
+      <section class="card">
+        <h3 class="card-t" id="ttlTitle">Turtle</h3>
+        <pre class="snip data-pre" id="ttlPre" style="max-height:300px"></pre>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a href="https://rathachai.creatier.pro/">Rathachai Chawuthai</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://github.com/SAIG-KMITL">SAIG Lab</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://www.ce.kmitl.ac.th/">KMITL CE</a>
+  <span class="sf-sep">&middot;</span>
+  <span>Powered by Claude</span>
+</footer>
+
+<script src="https://d3js.org/d3.v3.min.js"></script>
+<script src="../js/turtle.js"></script>
+<script src="../js/refs.js"></script>
+<script src="../js/graph.js"></script>
+<script src="../js/editor.js"></script>
+<script src="../js/reasoner.js"></script>
+<script src="../js/sparqlengine.js"></script>
+<script src="../js/linked.js"></script>
+</body>
+</html>

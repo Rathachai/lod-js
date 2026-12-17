@@ -53,7 +53,7 @@
 
   function size() {
     var node = container.node();
-    return { w: Math.max(300, node.clientWidth), h: Math.max(300, node.clientHeight) };
+    return { w: Math.max(300, node.clientWidth), h: Math.max(100, node.clientHeight) };
   }
 
   var lastTriples = [], lastEmpty;
@@ -129,7 +129,7 @@
   }
 
   if (el0) init(el0);
-  return { init: init, render: render, relayout: function () { prevPos = {}; graph = null; render(lastTriples, false, lastEmpty); } };
+  return { init: init, render: render, refit: function () { if (lastTriples.length) render(lastTriples, true, lastEmpty); }, relayout: function () { prevPos = {}; graph = null; render(lastTriples, false, lastEmpty); } };
   }
   var def = create();
   root.Graph = { create: create, init: def.init, render: def.render, relayout: def.relayout };

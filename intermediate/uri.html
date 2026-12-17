@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Semantic Web Lab · URIs &amp; Vocabularies</title>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a class="sh-logo" href="index.html" aria-label="Semantic Web Lab">
-    <img src="assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain">
+  <a class="sh-logo" href="../index.html" aria-label="Semantic Web Lab">
+    <img src="../assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain">
   </a>
   <div class="sh-title">
-    <a class="sh-hub" href="index.html">Semantic Web Lab</a>
+    <a class="sh-hub" href="../index.html">Semantic Web Lab</a>
     <span class="sh-sep">/</span><span class="sh-section">Foundations</span>
     <span class="sh-sep">/</span><span class="sh-page" id="hdrPage">URIs &amp; Vocabularies</span>
   </div>
-  <nav class="sh-nav"><a href="uri.html" class="cur">URIs</a><a href="triples.html">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a><a href="sparql.html">SPARQL</a></nav>
+  <nav class="sh-nav"><a href="uri.html" class="cur">URIs</a><a href="triples.html">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a><a href="sparql.html">SPARQL</a><a href="linked-data.html">Linked Data</a></nav>
 </header>
 
 <main class="wrap narrow" id="top">
@@ -113,7 +113,7 @@ ex:alice   <span class="dim">is exactly</span>   <span class="t-iri">&lt;http://
     <div class="form">
       <label>base <input id="shBase" type="text" value="http://example.org/vocab"></label>
       <label>separator
-        <select id="shSep"><option value="/">/ (slash)</option><option value="#"># (hash)</option><option value="">(forgot it)</option></select>
+        <span class="radios" id="shSep"><label><input type="radio" name="shSepR" value="/" checked> <code>/</code> slash</label><label><input type="radio" name="shSepR" value="#"> <code>#</code> hash</label><label><input type="radio" name="shSepR" value=""> none</label></span>
       </label>
       <label>term <input id="shTerm" type="text" value="Person" size="14"></label>
     </div>
@@ -156,6 +156,6 @@ ex:alice   <span class="dim">is exactly</span>   <span class="t-iri">&lt;http://
   <span>Powered by Claude</span>
 </footer>
 
-<script src="js/uri.js"></script>
+<script src="../js/uri.js"></script>
 </body>
 </html>

@@ -80,31 +80,79 @@
 
   /* ---------- 3. slash / hash ---------- */
   function sh() {
-    var b = $("shBase").value.trim(), sep = $("shSep").value, t = $("shTerm").value.trim();
+    var b = $("shBase").value.trim(), sep = document.querySelector("input[name=shSepR]:checked").value, t = $("shTerm").value.trim();
     var h = '<div class="' + (sep ? "good" : "bad") + '">' + esc(b) + '<b style="color:var(--signal)">' + esc(sep) + "</b>" + esc(t) + "</div>";
     h += '<span class="note">' + (sep === "#" ? "Hash style: a client fetches <code>" + esc(b) + "</code> (the whole vocabulary file) and looks for the <i>" + esc(t) + "</i> fragment inside it."
       : sep === "/" ? "Slash style: the term has its own address and can be served on its own."
       : "Without a separator the name is glued on: this is a different, almost certainly unintended, IRI. That is the most common prefix mistake.") + "</span>";
     $("shOut").innerHTML = h;
   }
-  ["shBase", "shTerm"].forEach(function (i) { $(i).addEventListener("input", sh); }); $("shSep").onchange = sh; sh();
+  ["shBase", "shTerm"].forEach(function (i) { $(i).addEventListener("input", sh); }); [].forEach.call(document.querySelectorAll("input[name=shSepR]"), function (r) { r.onchange = sh; }); sh();
 
-  var score = 0, asked = 0, qv;
-  function ask() {
-    qv = VOCABS[Math.floor(Math.random() * VOCABS.length)];
-    var q = $("quiz");
-    q.innerHTML = '<div class="q">@prefix <b>' + esc(qv[1]) + ":</b> &lt;" + esc(qv[2].replace(/[\/#]$/, "")) + '<b style="color:var(--signal)">?</b>&gt; .</div>' +
-      '<div class="ans"><button class="btn" data-a="/">ends with  /</button><button class="btn" data-a="#">ends with  #</button><span class="dim" id="qScore">' + (asked ? "Score " + score + " / " + asked : "") + '</span></div><div class="fb" id="qFb"></div>';
-    [].forEach.call(q.querySelectorAll("button"), function (b) { b.onclick = function () { answer(b.getAttribute("data-a")); }; });
+  var sFirst, sSolved, sMode = "one", sCur = 0, sItems, sDots;
+  function sqStart() {
+    var box = $("quiz");
+    sFirst = 0; sSolved = 0; sCur = 0;
+    var html = '<div class="mq-sum"><div class="mq-bar"><i id="sqBar" style="width:0"></i></div><div class="mq-top"><span id="sqProg"></span><span id="sqScore"></span>' +
+      '<span class="seg" id="sqMode" role="group" aria-label="Quiz layout"><button data-m="one">One at a time</button><button data-m="all">Show all</button></span>' +
+      '<button class="btn ghost" id="sqReset">↺ Restart</button></div></div><div class="mq-dots" id="sqDots"></div>';
+    shuf(VOCABS.map(function (_, i) { return i; })).forEach(function (vi, n) {
+      var v = VOCABS[vi];
+      html += '<div class="mq-item" data-i="' + vi + '"><div class="mq-q"><span class="mq-n">' + (n + 1) + '.</span> <code class="mq-term">@prefix <b>' + esc(v[1]) + ":</b> &lt;" + esc(v[2].replace(/[\/#]$/, "")) + '<b style="color:var(--signal)">?</b>&gt; .</code></div>' +
+        '<div class="mq-opts"><button class="mq-opt" data-o="/"><b>(a)</b> ends with <code>/</code></button><button class="mq-opt" data-o="#"><b>(b)</b> ends with <code>#</code></button></div><div class="mq-fb"></div></div>';
+    });
+    html += '<div class="mq-nav" id="sqNav"><button class="btn" id="sqPrev">← Back</button><span id="sqPos"></span><button class="btn primary" id="sqNext">Next →</button></div><div class="mq-done" id="sqDone" hidden></div>';
+    box.innerHTML = html;
+    sItems = [].slice.call(box.querySelectorAll(".mq-item"));
+    sDots = sItems.map(function (_, i) { var d = document.createElement("button"); d.className = "mq-dot"; d.textContent = i + 1; d.onclick = function () { sCur = i; sqView(); }; $("sqDots").appendChild(d); return d; });
+    sItems.forEach(function (item) {
+      var v = VOCABS[+item.getAttribute("data-i")], right = endsWith(v[2]), tries = 0, fb = item.querySelector(".mq-fb");
+      [].forEach.call(item.querySelectorAll(".mq-opt"), function (b) {
+        b.onclick = function () {
+          if (b.getAttribute("data-o") === right) {
+            if (!tries) { sFirst++; item.setAttribute("data-first", "1"); } sSolved++;
+            [].forEach.call(item.querySelectorAll(".mq-opt"), function (x) { x.disabled = true; });
+            b.classList.add("right"); item.classList.add("solved");
+            fb.innerHTML = '<span class="mq-ok">✓ ' + (tries ? "Correct" : "Correct on the first try") + ':</span> <span class="mq-exp"><b>' + esc(v[1]) + "</b> is a " + (right === "#" ? "hash" : "slash") + " vocabulary: <code>" + esc(v[2]) + "</code> (e.g. " + esc(v[4]) + ").</span>";
+            sqProgress(); if (sMode === "one") $("sqNext").focus();
+          } else {
+            tries++; b.disabled = true; b.classList.add("wrong");
+            fb.innerHTML = '<span class="mq-no">✗ Not quite: look at the end of the real namespace. Try the other one.</span>';
+          }
+        };
+      });
+    });
+    [].forEach.call($("sqMode").children, function (b) { b.onclick = function () { sMode = b.getAttribute("data-m"); sqView(); }; });
+    $("sqReset").onclick = sqStart;
+    $("sqPrev").onclick = function () { if (sCur > 0) { sCur--; sqView(); } };
+    $("sqNext").onclick = function () { if (sCur < sItems.length - 1) { sCur++; sqView(); } };
+    sqProgress(); sqView();
   }
-  function answer(a) {
-    var ok = a === endsWith(qv[2]); asked++; if (ok) score++;
-    $("qFb").innerHTML = (ok ? '<span style="color:var(--ok)">✓ Correct.</span> ' : '<span style="color:var(--err)">✗ Not quite.</span> ') + "<b>" + esc(qv[1]) + "</b> is " + esc(endsWith(qv[2]) === "#" ? "a hash" : "a slash") + " vocabulary: <code>" + esc(qv[2]) + '</code> <button class="btn ghost" id="qNext" style="margin-left:6px">Next →</button>';
-    [].forEach.call($("quiz").querySelectorAll(".ans button"), function (b) { b.disabled = true; });
-    $("qScore").textContent = "Score " + score + " / " + asked; $("qNext").onclick = ask;
+  function sqView() {
+    var one = sMode === "one";
+    sItems.forEach(function (it, i) { it.hidden = one && i !== sCur; });
+    $("sqNav").hidden = !one; $("sqDots").hidden = !one;
+    [].forEach.call($("sqMode").children, function (b) { b.classList.toggle("on", b.getAttribute("data-m") === sMode); });
+    sDots.forEach(function (d, i) { d.classList.toggle("cur", i === sCur); d.classList.toggle("ok", sItems[i].classList.contains("solved")); d.classList.toggle("first", sItems[i].getAttribute("data-first") === "1"); });
+    $("sqPrev").disabled = sCur === 0;
+    var isSolved = sItems[sCur].classList.contains("solved"), last = sCur === sItems.length - 1;
+    $("sqNext").disabled = last || !isSolved;
+    $("sqNext").textContent = !isSolved ? "Answer to continue" : last ? "Last question" : "Next →";
+    $("sqPos").textContent = "Question " + (sCur + 1) + " of " + sItems.length;
   }
-  ask();
+  function sqProgress() {
+    var n = VOCABS.length; $("sqProg").textContent = "Solved " + sSolved + " / " + n; $("sqScore").innerHTML = "First-try: <b>" + sFirst + "</b>";
+    $("sqBar").style.width = (100 * sSolved / n) + "%";
+    var d = $("sqDone");
+    if (sSolved === n) {
+      var pct = Math.round(100 * sFirst / n);
+      d.hidden = false; d.innerHTML = '<div class="mq-big">' + sFirst + " / " + n + "</div><div>correct on the first try (" + pct + '%)</div><button class="btn primary" id="sqAgain">↺ Play again</button>';
+      $("sqAgain").onclick = sqStart; d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else d.hidden = true;
+    if (sItems) sqView();
+  }
 
+  sqStart();
   /* ---------- 4. vocab table ---------- */
   function table() {
     var f = $("vFilter").value.trim().toLowerCase(), g = $("vGroup").value, tb = document.querySelector("#vTbl tbody"); tb.innerHTML = "";

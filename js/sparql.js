@@ -5,14 +5,14 @@
   var PRE = "@prefix ex: <http://example.org/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix foaf: <http://xmlns.com/foaf/0.1/> .\n\n";
   /* One small graph per challenge keeps the picture readable. */
   var D_PEOPLE = PRE + 'ex:Alice a ex:Student ; foaf:name "Alice" .\nex:Bob a ex:Student ; foaf:name "Bob" .\nex:Carol a ex:Professor ; foaf:name "Carol" .\n';
-  var D_CHAIN = PRE + 'ex:Alice foaf:name "Alice" ; ex:studiesAt ex:KMITL .\nex:Bob foaf:name "Bob" ; ex:studiesAt ex:Chula .\nex:Eve foaf:name "Eve" ; ex:studiesAt ex:Todai .\n\nex:KMITL ex:locatedIn ex:Bangkok .\nex:Chula ex:locatedIn ex:Bangkok .\nex:Todai ex:locatedIn ex:Tokyo .\nex:Bangkok ex:locatedIn ex:Thailand .\nex:Tokyo ex:locatedIn ex:Japan .\n';
+  var D_CHAIN = PRE + 'ex:Alice foaf:name "Alice" ; ex:studiesAt ex:KMITL .\nex:Bob foaf:name "Bob" ; ex:studiesAt ex:NII .\nex:Eve foaf:name "Eve" ; ex:studiesAt ex:Todai .\n\nex:KMITL ex:locatedIn ex:Bangkok .\nex:NII ex:locatedIn ex:Tokyo .\nex:Todai ex:locatedIn ex:Tokyo .\nex:Bangkok ex:locatedIn ex:Thailand .\nex:Tokyo ex:locatedIn ex:Japan .\n';
   var D_CLASS = PRE + '# TBox\nex:Student rdfs:subClassOf ex:Person .\nex:Professor rdfs:subClassOf ex:Person .\nex:supervises rdfs:domain ex:Professor .\n\n# ABox\nex:Alice a ex:Student .\nex:Bob a ex:Student .\nex:Carol ex:supervises ex:Alice .\n';
-  var D_PROP = PRE + '# TBox\nex:studiesAt rdfs:subPropertyOf ex:affiliatedWith .\nex:worksAt rdfs:subPropertyOf ex:affiliatedWith .\n\n# ABox\nex:Alice ex:studiesAt ex:KMITL .\nex:Bob ex:studiesAt ex:Chula .\nex:Carol ex:worksAt ex:KMITL .\n';
+  var D_PROP = PRE + '# TBox\nex:studiesAt rdfs:subPropertyOf ex:affiliatedWith .\nex:worksAt rdfs:subPropertyOf ex:affiliatedWith .\n\n# ABox\nex:Alice ex:studiesAt ex:KMITL .\nex:Bob ex:studiesAt ex:NII .\nex:Carol ex:worksAt ex:KMITL .\n';
   var D_SYM = PRE + '# TBox\nex:friendOf a owl:SymmetricProperty .\n\n# ABox\nex:Alice ex:friendOf ex:Bob .\nex:Carol ex:friendOf ex:Dave .\n';
   var D_TRN = PRE + '# TBox\nex:locatedIn a owl:TransitiveProperty .\n\n# ABox\nex:KMITL a ex:University ; ex:locatedIn ex:Bangkok .\nex:Bangkok ex:locatedIn ex:Thailand .\nex:Thailand ex:locatedIn ex:Asia .\nex:Oxford a ex:University ; ex:locatedIn ex:UK .\nex:UK ex:locatedIn ex:Europe .\n';
   var D_INV = PRE + '# TBox\nex:supervises owl:inverseOf ex:supervisedBy .\n\n# ABox\nex:Carol ex:supervises ex:Alice ;\n  owl:sameAs ex:ProfCarol .\nex:ProfCarol ex:teaches ex:SemanticWeb101 .\n';
   var D_BOTH = PRE + '# TBox\nex:studiesAt rdfs:subPropertyOf ex:affiliatedWith .\nex:worksAt rdfs:subPropertyOf ex:affiliatedWith .\nex:locatedIn a owl:TransitiveProperty .\n\n# ABox\nex:Alice ex:studiesAt ex:KMITL .\nex:Carol ex:worksAt ex:KMITL .\nex:Bob ex:studiesAt ex:Oxford .\nex:KMITL ex:locatedIn ex:Bangkok .\nex:Bangkok ex:locatedIn ex:Thailand .\nex:Thailand ex:locatedIn ex:Asia .\nex:Oxford ex:locatedIn ex:UK .\nex:UK ex:locatedIn ex:Europe .\n';
-  var D_FREE = PRE + '# TBox\nex:studiesAt rdfs:subPropertyOf ex:affiliatedWith .\nex:friendOf a owl:SymmetricProperty .\nex:locatedIn a owl:TransitiveProperty .\n\n# ABox\nex:Alice foaf:name "Alice" ; ex:studiesAt ex:KMITL ; ex:friendOf ex:Bob .\nex:Bob foaf:name "Bob" ; ex:studiesAt ex:Chula .\nex:Carol foaf:name "Carol" .\nex:KMITL ex:locatedIn ex:Bangkok .\nex:Chula ex:locatedIn ex:Bangkok .\nex:Bangkok ex:locatedIn ex:Thailand .\n';
+  var D_FREE = PRE + '# TBox\nex:studiesAt rdfs:subPropertyOf ex:affiliatedWith .\nex:friendOf a owl:SymmetricProperty .\nex:locatedIn a owl:TransitiveProperty .\n\n# ABox\nex:Alice foaf:name "Alice" ; ex:studiesAt ex:KMITL ; ex:friendOf ex:Bob .\nex:Bob foaf:name "Bob" ; ex:studiesAt ex:NII .\nex:Carol foaf:name "Carol" .\nex:KMITL ex:locatedIn ex:Bangkok .\nex:NII ex:locatedIn ex:Tokyo .\nex:Bangkok ex:locatedIn ex:Thailand .\nex:Tokyo ex:locatedIn ex:Japan .\n';
   var base, PF;
 
   var HEAD = "PREFIX ex: <http://example.org/>\nPREFIX foaf: <http://xmlns.com/foaf/0.1/>\n\n";
@@ -49,16 +49,16 @@
       check: { vars: ["name"], expected: [["Alice"], ["Bob"]] },
       solution: HEAD + "SELECT ?name\nWHERE {\n  ?x a ex:Student ;\n     foaf:name ?name .\n}\n",
       hint: "Start from the previous query and add a second pattern: <code>?x a ex:Student .</code>" },
-    { title: "Chaining: 2 hops", chips: ["?p foaf:name ?name .", "?p ex:studiesAt ?uni .", "?uni ex:locatedIn ex:Bangkok ."], junk: ["?p ex:worksAt ?uni .", "?uni ex:locatedIn ex:Tokyo .", "ex:Bangkok ex:locatedIn ?uni .", "?uni a ex:University ."], data: D_CHAIN, short: "2 hops", mode: NONE, ref: ["sparql"],
-      body: "<p>Reuse a variable in two patterns and you have <b>joined</b> them: the object of one pattern becomes the subject of the next. That follows a path through the graph.</p><p><code>?person → ex:studiesAt → ?uni → ex:locatedIn → ex:Bangkok</code> is a path of two edges, written as two patterns that share <code>?uni</code>.</p>",
-      task: "Return the <b>names</b> of people who study at a university located in <code>ex:Bangkok</code>. Select <code>?name</code>.", query: starter("?name"),
-      check: { vars: ["name"], expected: [["Alice"], ["Bob"]] },
-      solution: HEAD + "SELECT ?name\nWHERE {\n  ?p foaf:name ?name ;\n     ex:studiesAt ?uni .\n  ?uni ex:locatedIn ex:Bangkok .\n}\n",
-      hint: "<code>?p ex:studiesAt ?uni .</code> then <code>?uni ex:locatedIn ex:Bangkok .</code> and ask for the person's <code>foaf:name</code>." },
+    { title: "Chaining: 2 hops", chips: ["?p foaf:name ?name .", "?p ex:studiesAt ?uni .", "?uni ex:locatedIn ex:Tokyo ."], junk: ["?p ex:worksAt ?uni .", "?uni ex:locatedIn ex:Tokyo .", "ex:Tokyo ex:locatedIn ?uni .", "?uni a ex:University ."], data: D_CHAIN, short: "2 hops", mode: NONE, ref: ["sparql"],
+      body: "<p>Reuse a variable in two patterns and you have <b>joined</b> them: the object of one pattern becomes the subject of the next. That follows a path through the graph.</p><p><code>?person → ex:studiesAt → ?uni → ex:locatedIn → ex:Tokyo</code> is a path of two edges, written as two patterns that share <code>?uni</code>.</p>",
+      task: "Return the <b>names</b> of people who study at a university located in <code>ex:Tokyo</code>. Select <code>?name</code>.", query: starter("?name"),
+      check: { vars: ["name"], expected: [["Bob"], ["Eve"]] },
+      solution: HEAD + "SELECT ?name\nWHERE {\n  ?p foaf:name ?name ;\n     ex:studiesAt ?uni .\n  ?uni ex:locatedIn ex:Tokyo .\n}\n",
+      hint: "<code>?p ex:studiesAt ?uni .</code> then <code>?uni ex:locatedIn ex:Tokyo .</code> and ask for the person's <code>foaf:name</code>." },
     { title: "Chaining: 3 hops", chips: ["?p foaf:name ?name .", "?p ex:studiesAt ?uni .", "?uni ex:locatedIn ?city .", "?city ex:locatedIn ?country ."], junk: ["?country ex:locatedIn ?city .", "?p ex:friendOf ?uni .", "?uni foaf:name ?city .", "?p ex:locatedIn ?uni ."], data: D_CHAIN, short: "3 hops", mode: NONE, ref: ["sparql"],
       body: "<p>The chain can be as long as you like. Each extra hop is just one more pattern that shares a variable with the previous one. Notice that the middle variables (<code>?uni</code>, <code>?city</code>) are joined but not returned.</p>",
       task: "For each person, return their <b>name</b> and the <b>country</b> of the city that their university is in. Select <code>?name ?country</code>: person → university → city → country.", query: starter("?name ?country"),
-      check: { vars: ["name", "country"], expected: [["Alice", "ex:Thailand"], ["Bob", "ex:Thailand"], ["Eve", "ex:Japan"]] },
+      check: { vars: ["name", "country"], expected: [["Alice", "ex:Thailand"], ["Bob", "ex:Japan"], ["Eve", "ex:Japan"]] },
       solution: HEAD + "SELECT ?name ?country\nWHERE {\n  ?p foaf:name ?name ;\n     ex:studiesAt ?uni .\n  ?uni ex:locatedIn ?city .\n  ?city ex:locatedIn ?country .\n}\n",
       hint: "Four patterns: name and <code>studiesAt ?uni</code>, then <code>?uni ex:locatedIn ?city</code>, then <code>?city ex:locatedIn ?country</code>." },
     { title: "Needs RDFS: classes", chips: ["?x a ex:Person ."], junk: ["?x a ex:Student .", "?x a ex:Professor .", "?x ex:Person ?y .", "ex:Person a ?x ."], data: D_CLASS, short: "RDFS 1", mode: RS, ref: ["sparqlEnt", "rdfs"],
@@ -67,7 +67,7 @@
       check: { vars: ["x"], expected: [["ex:Alice"], ["ex:Bob"], ["ex:Carol"]] },
       solution: HEAD + "SELECT ?x\nWHERE {\n  ?x a ex:Person .\n}\n",
       hint: "A single pattern: <code>?x a ex:Person .</code> Then try the RDFS switch. Carol appears too, because <code>ex:supervises</code> has the domain <code>ex:Professor</code>." },
-    { title: "Needs RDFS: properties", chips: ["?x ex:affiliatedWith ex:KMITL ."], junk: ["?x ex:studiesAt ex:KMITL .", "?x ex:worksAt ex:KMITL .", "ex:KMITL ex:affiliatedWith ?x .", "?x ex:affiliatedWith ex:Chula ."], data: D_PROP, short: "RDFS 2", mode: RS, ref: ["sparqlEnt", "rdfs"],
+    { title: "Needs RDFS: properties", chips: ["?x ex:affiliatedWith ex:KMITL ."], junk: ["?x ex:studiesAt ex:KMITL .", "?x ex:worksAt ex:KMITL .", "ex:KMITL ex:affiliatedWith ?x .", "?x ex:affiliatedWith ex:NII ."], data: D_PROP, short: "RDFS 2", mode: RS, ref: ["sparqlEnt", "rdfs"],
       body: "<p>Alice <i>studies at</i> KMITL and Carol <i>works at</i> KMITL, but nobody wrote <code>ex:affiliatedWith</code>. The schema says both are sub-properties of it, so RDFS inference copies each fact under the broader property.</p>",
       task: "Who is <code>ex:affiliatedWith</code> <code>ex:KMITL</code>? Select <code>?x</code>. <i>Checked with RDFS inference on.</i>", query: starter("?x"),
       check: { vars: ["x"], expected: [["ex:Alice"], ["ex:Carol"]] },

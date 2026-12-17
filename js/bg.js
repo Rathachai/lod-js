@@ -114,13 +114,14 @@
       var ls = eff(), ctx = context(); last = ctx;
       [].forEach.call($("tray").querySelectorAll(".tcard"), function (el) { el.classList.toggle("placed", placed.indexOf(+el.getAttribute("data-i")) >= 0); });
       var kind = kindFn(ctx.all), node = function (t) { return { id: T.termKey(t), label: termText(t, PF), kind: kind(t) }; };
-      var isT = isTbox;
-      if (cfg.splitBox) {
+      var sp = cfg.splitBox && !ls.noTbox; if (cfg.splitBox) document.querySelector(".gpane.tb").style.display = sp ? "" : "none";
+      var isT = sp ? isTbox : function () { return false; };
+      if (sp) {
         var mkT = function (t) { return { s: node(t.s), p: { label: termText(t.p, PF) }, o: node(t.o), inf: t.inf, box: isT(t) ? "t" : "a" }; };
         GT.render(ctx.all.filter(isT).map(mkT), false, ctx.all.length ? "No rules yet" : "\u00a0");
         G.render(ctx.all.filter(function (t) { return !isT(t); }).map(mkT), false, ctx.all.length ? "No facts yet" : "\u00a0");
       } else
-      G.render(ctx.all.map(function (t) { return { s: node(t.s), p: { label: termText(t.p, PF) }, o: node(t.o), inf: t.inf }; }), false, "\u00a0");
+      G.render(ctx.all.map(function (t) { return { s: node(t.s), p: { label: termText(t.p, PF) }, o: node(t.o), inf: t.inf, box: cfg.splitBox ? "a" : undefined }; }), false, "\u00a0");
       $("dropHint").style.display = ctx.all.length ? "none" : "";
       var lab = function (t) { return [termText(t.s, PF), termText(t.p, PF), termText(t.o, PF)]; }, used = {};
       ctx.all.forEach(function (t) { lab(t).join(" ").replace(/(^|[\s"])([A-Za-z][\w-]*):/g, function (m, a, p) { used[p] = 1; return m; }); });
@@ -147,7 +148,7 @@
       }
       };
       var cm = function (t) { return '<span class="t-cm"># ' + t + '</span>'; };
-      if (cfg.splitBox) {
+      if (sp) {
         var tl = ctx.all.filter(isT), al = ctx.all.filter(function (t) { return !isT(t); });
         if (tl.length) { body.push(cm("TBox: the rules (schema)")); mkBody(tl); }
         if (tl.length && al.length) body.push("");
@@ -189,10 +190,12 @@
       cur = i; if (k !== undefined) exI = k; var ls = eff(); placed = [];
       [].forEach.call($("lessonNav").children, function (b, j) { b.classList.toggle("on", j === i); });
       if (foldFor !== i) { fold(false); foldFor = i; } $("lsNum").textContent = i + 1; $("lsTitle").textContent = L[i].title; $("lsBody").innerHTML = ls.body + (root.Refs && ls.ref ? Refs.html(ls.ref) : "");
-      $("goalBox").hidden = !ls.task; $("taskText").innerHTML = ls.task || ""; $("hintText").hidden = true; $("hintBtn").style.display = ls.hint ? "" : "none"; $("solBtn").style.display = ls.show ? "" : "none";
+      $("lab").classList.toggle("solo", !!ls.solo);
+    if (ls.solo) { $("goalBox").hidden = true; $("hintText").hidden = true; exBar(); return; }
+    $("goalBox").hidden = !ls.task; $("taskText").innerHTML = ls.task || ""; $("hintText").hidden = true; $("hintBtn").style.display = ls.hint ? "" : "none"; $("solBtn").style.display = ls.show ? "" : "none";
       parsed = parseCards(ls);
       $("tray").innerHTML = "";
-      if (cfg.splitBox) {
+      if (cfg.splitBox && !ls.noTbox) {
         var TB = TBP;
         var mk = function (cls, title, note) { var d = document.createElement("div"); d.className = "boxgrp " + cls; d.innerHTML = '<div class="boxgrp-h"><b>' + title + '</b><span>' + note + '</span></div><div class="boxgrp-b"></div>'; return d; };
         var tb = mk("tb", "TBox", "the rules (schema)"), ab = mk("ab", "ABox", "the facts (data)"), nt = 0, na = 0;

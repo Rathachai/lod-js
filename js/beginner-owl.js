@@ -8,7 +8,7 @@
     prefixes: P, noRdfs: true, splitBox: true,
     lessons: [
       { title: "Same thing, two names: sameAs", short: "sameAs", ref: ["owlPrimer", "owlRL"], switches: true,
-        body: "<p>The same real thing often has <b>two IRIs</b>, one in each dataset. <code>ex:Bob owl:sameAs ex:Robert</code> says: these two names point to <b>one</b> thing.</p><p>Once the reasoner knows that, everything said about one name is also true for the other. The <b>OWL</b> switch above the graph turns the reasoner on; new facts appear as <b>orange dashed arrows</b>.</p>",
+        body: "<p>The same real thing often has <b>two URLs</b>, one in each dataset. <code>ex:Bob owl:sameAs ex:Robert</code> says: these two names point to <b>one</b> thing.</p><p>Once the reasoner knows that, everything said about one name is also true for the other. The <b>OWL</b> switch above the graph turns the reasoner on; new facts appear as <b>orange dashed arrows</b>.</p>",
         cards: ["ex:Bob owl:sameAs ex:Robert .", "ex:Bob foaf:knows ex:Alice .", "ex:Eve owl:sameAs ex:Evelyn .", "ex:Carol foaf:knows ex:Dave ."],
         task: "The fact <code>Bob knows Alice</code> is already on the graph. Add the <b>right sameAs card</b> and switch <b>OWL on</b> so the reasoner <b>concludes that Robert knows Alice</b>.",
         goals: [["The sameAs link between Bob and Robert (not the Eve one)", function (c) { return c.has_card(0) && !c.has_card(2); }], ["The OWL switch is on", on], ["The reasoner adds: Robert knows Alice", inf("ex:Robert", "foaf:knows", "ex:Alice")]],

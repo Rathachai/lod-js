@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semantic Web Lab · Beginner · URIs</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="sh-logo" href="../index.html" aria-label="Semantic Web Lab">
+    <img src="../assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain">
+  </a>
+  <div class="sh-title">
+    <a class="sh-hub" href="../index.html">Semantic Web Lab</a>
+    <span class="sh-sep">/</span><span class="sh-section">Beginner</span>
+    <span class="sh-sep">/</span><span class="sh-page" id="hdrPage">URIs</span>
+  </div>
+  <nav class="sh-nav"><a href="uri.html" class="cur">URIs</a><a href="triples.html">Triples</a><a href="rdfs.html">RDFS</a><a href="owl.html">OWL</a><a href="sparql.html">SPARQL</a><a href="linked-data.html">Linked Data</a></nav>
+</header>
+
+<main class="wrap narrow" id="top">
+  <section class="hero">
+    <h1>URIs: <span>Names for Things</span></h1>
+    <p class="lead">Before writing any fact, we need <b>names</b>. In the Semantic Web every person, place, idea and relation is named by a <b>URI</b> (we will simply say <b>URL</b> here), so that data from different places can be joined. Learn to read one, shorten it, and pick the right one.</p>
+  </section>
+  <div class="nav" id="secNav" role="tablist">
+    <a href="#s1">1 · What is a URL?</a><a href="#s2">2 · Shorthand</a><a href="#s3">3 · Slash or hash?</a><a href="#s4">4 · Known vocabularies</a><a href="#s5">5 · Quiz</a>
+  </div>
+
+  <section class="card sec" id="s1">
+    <div class="st-head"><span class="st-n">1</span><h2 class="st-t">What is a URL?</h2></div>
+    <div class="st-why">
+      <p>The Semantic Web calls its names <b>URIs</b>. To keep things simple, this beginner track explains them as <b>URLs</b>, ordinary web addresses, and that is all you need for now.</p>
+      <p>A <b>URL</b> is a web address such as <code>https://example.org/alice</code>. In the Semantic Web we use URLs as <b>global names for anything</b>: a person, a book, a city, or a relation like &ldquo;knows&rdquo;. If two datasets use the same URL, they are talking about the <b>same thing</b>.</p>
+      <p><b>A name is not the thing itself.</b> <code>http://example.org/alice#me</code> names a <i>person</i>, even if opening it in a browser shows a web page <i>about</i> her (or nothing at all).</p>
+      <p class="ref"><b>Ref:</b> <a href="https://www.w3.org/TR/cooluris/" target="_blank" rel="noopener">Cool URIs for the Semantic Web</a> · <a href="https://www.w3.org/TR/rdf11-primer/" target="_blank" rel="noopener">RDF 1.1 Primer</a></p>
+    </div>
+    <h3 class="card-t">Try it: take a URL apart</h3>
+    <div class="custom-row" style="margin:0 0 8px">
+      <input id="iriIn" type="text" value="https://example.org/people/alice?lang=en#me" aria-label="URL" style="flex:1 1 320px;font-family:var(--mono)">
+    </div>
+    <div class="chips-row" id="iriPresets"></div>
+    <div class="iri-view" id="iriView" aria-live="polite"></div>
+    <dl class="parts" id="iriParts"></dl>
+    <p class="small" id="iriKind"></p>
+  </section>
+
+  <section class="card sec" id="s2">
+    <div class="st-head"><span class="st-n">2</span><h2 class="st-t">Shorthand: prefixes</h2></div>
+    <div class="st-why">
+      <p>Full URLs are long. Turtle lets you declare a <b>prefix</b> once and then write a short <b>prefixed name</b> (also called a CURLE or qname):</p>
+      <pre class="snip"><span class="t-kw">@prefix</span> ex: <span class="t-iri">&lt;http://example.org/people/&gt;</span> .
+
+ex:alice   <span class="dim">is exactly</span>   <span class="t-iri">&lt;http://example.org/people/alice&gt;</span></pre>
+      <p>Expansion is plain <b>text concatenation</b>: <code>namespace + local name</code>. The prefix label (<code>ex</code>) is only a local nickname: your <code>ex:</code> and someone else's <code>ex:</code> can mean different namespaces, only the full URL matters.</p>
+      <p>The special word <code>a</code> is shorthand for <code>rdf:type</code>, and <code>&lt; &gt;</code> around a full URL means &ldquo;no abbreviation&rdquo;.</p>
+      <p class="ref"><b>Ref:</b> <a href="https://www.w3.org/TR/turtle/" target="_blank" rel="noopener">RDF 1.1 Turtle</a></p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="card-t">Prefix → full URL</h3>
+        <div class="form">
+          <label>prefix <input id="pfName" type="text" value="ex" size="8"></label>
+          <label>namespace <input id="pfNs" type="text" value="http://example.org/people/"></label>
+          <label>local name <input id="pfLocal" type="text" value="alice"></label>
+        </div>
+        <div class="out" id="pfOut"></div>
+      </div>
+      <div>
+        <h3 class="card-t">Full URL → shortest form</h3>
+        <div class="form"><label>full URL <input id="revIn" type="text" value="http://xmlns.com/foaf/0.1/name"></label></div>
+        <div class="out" id="revOut"></div>
+        <p class="small">It looks the URL up in the vocabulary list of section 4.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card sec" id="s3">
+    <div class="st-head"><span class="st-n">3</span><h2 class="st-t">Slash (<code>/</code>) or hash (<code>#</code>)?</h2></div>
+    <div class="st-why">
+      <p>A namespace must <b>end</b> with <code>/</code> or <code>#</code>, because the local name is simply glued on. Both styles are valid; they differ in how the terms are served:</p>
+      <p class="ref"><b>Ref:</b> <a href="https://www.w3.org/TR/cooluris/" target="_blank" rel="noopener">Cool URIs for the Semantic Web</a></p>
+    </div>
+    <div class="two">
+      <div class="cmp">
+        <h3>Hash namespace <code>#</code></h3>
+        <code class="eg">http://www.w3.org/2000/01/rdf-schema<b>#</b>label</code>
+        <ul>
+          <li>Everything in <b>one file</b>: fetching the namespace gives the whole vocabulary.</li>
+          <li>The part after <code>#</code> (the <i>fragment</i>) is never sent to the server.</li>
+          <li>Good for <b>small, stable vocabularies</b>: rdf, rdfs, owl, xsd, skos.</li>
+          <li>Downside: you download all terms even if you need one.</li>
+        </ul>
+      </div>
+      <div class="cmp">
+        <h3>Slash namespace <code>/</code></h3>
+        <code class="eg">http://xmlns.com/foaf/0.1<b>/</b>name</code>
+        <ul>
+          <li>Each term has its <b>own address</b>, so the server can return a description of just that term.</li>
+          <li>Good for <b>large datasets</b>: DBpedia, Wikidata and vocabularies like FOAF or Dublin Core.</li>
+          <li>Needs server setup (often a redirect from the thing to a document about it).</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="card-t" style="margin-top:14px">Try it: build an URL by concatenation</h3>
+    <div class="form">
+      <label>base <input id="shBase" type="text" value="http://example.org/vocab"></label>
+      <label>separator
+        <span class="radios" id="shSep"><label><input type="radio" name="shSepR" value="/" checked> <code>/</code> slash</label><label><input type="radio" name="shSepR" value="#"> <code>#</code> hash</label><label><input type="radio" name="shSepR" value=""> none</label></span>
+      </label>
+      <label>term <input id="shTerm" type="text" value="Person" size="14"></label>
+    </div>
+    <div class="out" id="shOut"></div>
+    <h3 class="card-t" style="margin-top:14px">Quick quiz: which style does it use?</h3>
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+  <section class="card sec" id="s4">
+    <div class="st-head"><span class="st-n">4</span><h2 class="st-t">Known vocabularies</h2></div>
+    <div class="st-why">
+      <p>Don't invent a new <code>ex:knows</code> if <code>foaf:knows</code> already exists. <b>Reusing</b> well-known vocabularies is what makes data interoperable. Search below and copy the <code>@prefix</code> line into your Turtle.</p>
+      <p class="ref"><b>Ref:</b> <a href="https://lov.linkeddata.es/" target="_blank" rel="noopener">Linked Open Vocabularies (LOV)</a> · <a href="https://prefix.cc/" target="_blank" rel="noopener">prefix.cc</a></p>
+    </div>
+    <div class="custom-row" style="margin:0 0 10px">
+      <input id="vFilter" type="text" placeholder="Filter: foaf, people, time, datasets…" aria-label="Filter vocabularies" style="flex:1 1 260px">
+      <select id="vGroup" aria-label="Group"><option value="">All groups</option><option>Core</option><option>General</option><option>Linked data</option></select>
+    </div>
+    <div class="tbl-wrap" style="max-height:none"><table class="tbl vocab" id="vTbl"><thead><tr><th>Prefix</th><th>Namespace</th><th>Ends</th><th>Used for</th><th>Example terms</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="small" style="margin-top:10px">The <code>ex:</code> prefix used in these lessons points to <code>http://example.org/</code>, a domain reserved for examples. For real data, use a domain you control.</p>
+  </section>
+
+  <section class="card sec" id="s5">
+    <div class="st-head"><span class="st-n">5</span><h2 class="st-t">Quiz: find the right name</h2></div>
+    <div class="st-why">
+      <p>You know the <i>idea</i> you want to express. Which prefixed name from a real vocabulary says it? The term shown may not match the real name exactly (<code>knows</code>, <code>label</code>…). Keep choosing until you get it right: wrong answers are crossed out and show what they would expand to. Only a correct answer on the <b>first try</b> scores.</p>
+      <p class="ref"><b>Ref:</b> <a href="https://prefix.cc/" target="_blank" rel="noopener">prefix.cc</a> · <a href="https://lov.linkeddata.es/" target="_blank" rel="noopener">Linked Open Vocabularies (LOV)</a></p>
+    </div>
+    <div class="mcq" id="mcq"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a href="https://rathachai.creatier.pro/">Rathachai Chawuthai</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://github.com/SAIG-KMITL">SAIG Lab</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://www.ce.kmitl.ac.th/">KMITL CE</a>
+  <span class="sf-sep">&middot;</span>
+  <span>Powered by Claude</span>
+</footer>
+
+<script src="../js/beginner-uri.js"></script>
+</body>
+</html>

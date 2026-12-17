@@ -26,9 +26,12 @@
     '</div></div>';
 
   var RULES = { rdfs2: "domain", rdfs3: "range", rdfs5: "subPropertyOf chain", rdfs7: "subPropertyOf", rdfs9: "subClassOf", rdfs11: "subClassOf chain",
-    "eq-sym": "sameAs (symmetric)", "eq-trans": "sameAs (chain)", "prp-inv1": "inverseOf", "prp-inv2": "inverseOf", "prp-symp": "symmetric property", "prp-trp": "transitive property" };
+    "eq-sym": "sameAs (symmetric)", "eq-rep-s": "sameAs (copy facts)", "eq-rep-o": "sameAs (copy facts)", "eq-trans": "sameAs (chain)", "prp-inv1": "inverseOf", "prp-inv2": "inverseOf", "prp-symp": "symmetric property", "prp-trp": "transitive property" };
   var RS = "http://www.w3.org/2000/01/rdf-schema#", TBP = {};
   TBP[RS + "subClassOf"] = TBP[RS + "subPropertyOf"] = TBP[RS + "domain"] = TBP[RS + "range"] = 1;
+  var OW = "http://www.w3.org/2002/07/owl#", RDFT = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type", TBO = {};
+  TBP[OW + "inverseOf"] = 1; TBO[OW + "SymmetricProperty"] = TBO[OW + "TransitiveProperty"] = TBO[OW + "FunctionalProperty"] = TBO[OW + "InverseFunctionalProperty"] = 1;
+  function isTbox(t) { return !!TBP[t.p.v] || (t.p.v === RDFT && t.o.k === "iri" && !!TBO[t.o.v]); }
   function start(cfg) {
     $("app").innerHTML = TPL;
     var G, ttlMode = "full", exI = 0, solved = {}, L = cfg.lessons, cur = 0, placed = [], parsed = [], PF = null, last = null;
@@ -111,7 +114,7 @@
       var ls = eff(), ctx = context(); last = ctx;
       [].forEach.call($("tray").querySelectorAll(".tcard"), function (el) { el.classList.toggle("placed", placed.indexOf(+el.getAttribute("data-i")) >= 0); });
       var kind = kindFn(ctx.all), node = function (t) { return { id: T.termKey(t), label: termText(t, PF), kind: kind(t) }; };
-      var isT = function (t) { return !!TBP[t.p.v]; };
+      var isT = isTbox;
       if (cfg.splitBox) {
         var mkT = function (t) { return { s: node(t.s), p: { label: termText(t.p, PF) }, o: node(t.o), inf: t.inf, box: isT(t) ? "t" : "a" }; };
         GT.render(ctx.all.filter(isT).map(mkT), false, ctx.all.length ? "No rules yet" : "\u00a0");
@@ -193,7 +196,7 @@
         var TB = TBP;
         var mk = function (cls, title, note) { var d = document.createElement("div"); d.className = "boxgrp " + cls; d.innerHTML = '<div class="boxgrp-h"><b>' + title + '</b><span>' + note + '</span></div><div class="boxgrp-b"></div>'; return d; };
         var tb = mk("tb", "TBox", "the rules (schema)"), ab = mk("ab", "ABox", "the facts (data)"), nt = 0, na = 0;
-        parsed.forEach(function (c, kk) { var isT = !!TB[c.triples[0].p.v]; (isT ? tb : ab).lastChild.appendChild(cardEl(c, kk)); if (isT) nt++; else na++; });
+        parsed.forEach(function (c, kk) { var isT = isTbox(c.triples[0]); (isT ? tb : ab).lastChild.appendChild(cardEl(c, kk)); if (isT) nt++; else na++; });
         if (nt) $("tray").appendChild(tb); if (na) $("tray").appendChild(ab);
       } else parsed.forEach(function (c, kk) { $("tray").appendChild(cardEl(c, kk)); });
       $("swRdfs").checked = !!ls.rdfsOn; $("swOwl").checked = !!ls.owlOn;

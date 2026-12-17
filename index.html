@@ -7,26 +7,32 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body class="landing">
 <header class="site-header">
   <a class="sh-logo" href="index.html"><img src="assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain"></a>
   <div class="sh-title"><a class="sh-hub" href="index.html">Semantic Web Lab</a></div>
 </header>
 <main class="wrap">
-  <section class="hero">
-    <h1>Semantic Web <span>Lab</span></h1>
-    <p class="lead">Learn RDF, RDFS, OWL, SPARQL and Linked Data by building graphs and watching a reasoner work. Choose the level that suits you.</p>
+  <section class="hero hero-share">
+    <div class="hs-txt">
+      <h1>Semantic Web <span>Lab</span></h1>
+      <p class="share-line"><a class="share-url" href="https://rathachai.github.io/lod-js/">rathachai.github.io/<span>lod-js</span></a></p>
+      <p class="lead">Learn RDF, RDFS, OWL, SPARQL and Linked Data by building graphs and watching a reasoner work. Choose the level that suits you.</p>
+    </div>
+    <img class="share-qr" src="assets/qr.svg" alt="QR code for https://rathachai.github.io/lod-js/" width="170" height="170">
   </section>
+
   <div class="cards">
     <a class="card go" href="beginner/index.html"><span class="st-n">&#9679;</span><b>Beginner</b><span>No typing. Drag triples onto a graph, switch inference on, and see what the machine concludes and what queries return.</span><em>Start here →</em></a>
     <a class="card go" href="intermediate/index.html"><span class="st-n">&#9679;&#9679;</span><b>Intermediate</b><span>Write Turtle and SPARQL yourself, with live validation, goals, hints and a reasoner that explains every inferred triple.</span><em>Open →</em></a>
   </div>
 </main>
 <footer class="site-footer">
-  <a href="https://rathachai.creatier.pro/">Rathachai Chawuthai</a><span class="sf-sep">&middot;</span>
-  <a href="https://github.com/SAIG-KMITL">SAIG Lab</a><span class="sf-sep">&middot;</span>
-  <a href="https://www.ce.kmitl.ac.th/">KMITL CE</a><span class="sf-sep">&middot;</span>
+  <a href="https://rathachai.github.io/" target="_blank" rel="noopener">Rathachai Chawuthai</a><span class="sf-sep">&middot;</span>
+  <a href="https://github.com/SAIG-KMITL" target="_blank" rel="noopener">SAIG Lab</a><span class="sf-sep">&middot;</span>
+  <a href="https://www.ce.kmitl.ac.th/" target="_blank" rel="noopener">KMITL CE</a><span class="sf-sep">&middot;</span>
   <span>Powered by Claude</span>
 </footer>
+<script src="js/bgfx.js"></script>
 </body>
 </html>

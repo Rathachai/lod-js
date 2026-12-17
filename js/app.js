@@ -23,7 +23,6 @@
     cur = i; var ls = L.list[i];
     [].forEach.call(nav.children, function (b, j) { b.classList.toggle("on", j === i); b.classList.toggle("done", !!done[j] && j !== i); });
     $("lsNum").textContent = i + 1; $("lsTitle").textContent = ls.title; $("lsBody").innerHTML = ls.body + Refs.html(ls.ref);
-    $("hdrPage").textContent = ls.title;
     $("hintText").hidden = true;
     var hasGoal = !!(ls.goal || ls.goalTurtle);
     $("goalBox").hidden = !hasGoal;

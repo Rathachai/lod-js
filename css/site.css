@@ -493,3 +493,25 @@ details.data summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--s
 #app #goalList li.ok{color:#1a6b3c}
 #app #goalList li.ok::before{content:"✓";background:var(--ok,#1a8a4a);border-color:var(--ok,#1a8a4a)}
 #app #goalList code{font-size:12.5px}
+
+/* goals: no "Goal 0/4" heading on any page; progress shows in the round check bullets */
+.goal-box .goal-title{display:none}
+.goal-box #goalList{margin-top:2px}
+
+/* landing page: big address on the left, QR code always on the right */
+.hero-share{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hero-share .hs-txt{flex:1 1 auto;min-width:0}
+.share-line{margin:0 0 12px;font-size:clamp(13px,3.5vw,48px);line-height:1.1;white-space:nowrap}
+.share-url{color:inherit;text-decoration:none;font-family:var(--mono);font-weight:800}
+.share-url span{color:var(--signal)}
+.share-url:hover{text-decoration:underline}
+.share-qr{flex:0 0 auto;display:block;width:clamp(96px,22vw,200px);height:auto;aspect-ratio:1;background:#fff;border-radius:8px}
+
+/* landing page fills the screen height: footer sits at the bottom */
+body.landing{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body.landing main{flex:1 0 auto;width:100%;box-sizing:border-box}
+body.landing .site-footer{margin-top:auto}
+
+/* landing page: animated graph sits behind everything */
+#kgbg{position:fixed;inset:0;z-index:0;pointer-events:none}
+body.landing .site-header,body.landing main,body.landing .site-footer{position:relative;z-index:1}

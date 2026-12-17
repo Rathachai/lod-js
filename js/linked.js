@@ -304,7 +304,7 @@
   function load(i) {
     var l = LESSONS[i];
     [].forEach.call(nav.children, function (b, j) { b.classList.toggle("on", j === i); });
-    $("lsNum").textContent = i + 1; $("lsTitle").textContent = l.title; $("lsBody").innerHTML = l.body + Refs.html(l.ref); $("hdrPage").textContent = l.title; $("wTitle").textContent = l.wt;
+    $("lsNum").textContent = i + 1; $("lsTitle").textContent = l.title; $("lsBody").innerHTML = l.body + Refs.html(l.ref); $("wTitle").textContent = l.wt;
     l.w($("widget"));
   }
   load(0);

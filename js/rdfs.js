@@ -120,7 +120,7 @@
   function load(i) {
     cur = i; var ls = LESSONS[i];
     [].forEach.call(nav.children, function (b, j) { b.classList.toggle("on", j === i); });
-    $("lsNum").textContent = i + 1; $("lsTitle").textContent = ls.title; $("lsBody").innerHTML = ls.body + Refs.html(ls.ref); $("hdrPage").textContent = ls.title;
+    $("lsNum").textContent = i + 1; $("lsTitle").textContent = ls.title; $("lsBody").innerHTML = ls.body + Refs.html(ls.ref);
     $("hintText").hidden = true; $("goalBox").hidden = !ls.goals.length; $("hintBtn").style.display = ls.hint ? "" : "none"; $("solBtn").style.display = ls.solution ? "" : "none";
     RULES.forEach(function (r) { enabled[r.id] = true; }); [].forEach.call(rulesEl.querySelectorAll("input"), function (x) { x.checked = true; });
     $("infOn").checked = true;

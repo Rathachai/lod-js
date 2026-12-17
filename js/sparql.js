@@ -141,7 +141,7 @@
     base = T.parse(ls.data); PF = base.prefixes; cache = {}; last = null;
     $("dataPre").innerHTML = Editor.highlight(ls.data.replace(PRE, "")).replace(/\n$/, "");
     [].forEach.call(nav.children, function (b, j) { b.classList.toggle("on", j === i); });
-    $("lsNum").textContent = i + 1; $("lsTitle").textContent = ls.title; $("lsBody").innerHTML = ls.body + Refs.html(ls.ref); $("hdrPage").textContent = ls.title;
+    $("lsNum").textContent = i + 1; $("lsTitle").textContent = ls.title; $("lsBody").innerHTML = ls.body + Refs.html(ls.ref);
     $("taskBox").hidden = !ls.task; $("taskText").innerHTML = ls.task; $("hintText").hidden = true; $("chipBox").hidden = true; $("chkMsg").textContent = ""; $("taskBadge").textContent = ""; $("taskBadge").className = "badge";
     $("hintBtn").style.display = ls.hint ? "" : "none"; $("solBtn").style.display = ls.solution ? "" : "none";
     $("swRdfs").checked = false; $("swOwl").checked = false; view = "all"; [].forEach.call($("viewSeg").children, function (x) { x.classList.toggle("on", x.getAttribute("data-v") === "all"); });

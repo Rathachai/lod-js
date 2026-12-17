@@ -273,4 +273,15 @@
     if (items) view();
   }
   mcStart();
+
+  /* tabs: show one section at a time */
+  var secs = [].slice.call(document.querySelectorAll("main > section.sec")), nav = $("secNav");
+  var names = ["What is a URI?", "Shorthand", "Slash or hash?", "Known vocabularies", "Quiz"];
+  nav.innerHTML = "";
+  secs.forEach(function (s, i) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = (i + 1) + " · " + names[i];
+    b.onclick = function () { show(i); }; nav.appendChild(b);
+  });
+  function show(i) { secs.forEach(function (s, k) { s.hidden = k !== i; }); [].forEach.call(nav.children, function (b, k) { b.classList.toggle("on", k === i); }); history.replaceState(null, "", "#s" + (i + 1)); }
+  var m = /^#s([1-5])$/.exec(location.hash); show(m ? +m[1] - 1 : 0);
 })();

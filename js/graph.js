@@ -13,13 +13,13 @@
     triples.forEach(function (t, i) {
       var subjNode = filterNodesById(g.nodes, t.s.id)[0];
       var objNode = filterNodesById(g.nodes, t.o.id)[0];
-      if (!subjNode) { subjNode = { id: t.s.id, label: t.s.label, kind: t.s.kind, weight: 1, type: "node" }; g.nodes.push(subjNode); }
-      if (!objNode) { objNode = { id: t.o.id, label: t.o.label, kind: t.o.kind, weight: 1, type: "node" }; g.nodes.push(objNode); }
+      if (!subjNode) { subjNode = { id: t.s.id, label: t.s.label, kind: t.s.kind, ncls: t.s.cls, weight: 1, type: "node" }; g.nodes.push(subjNode); }
+      if (!objNode) { objNode = { id: t.o.id, label: t.o.label, kind: t.o.kind, ncls: t.o.cls, weight: 1, type: "node" }; g.nodes.push(objNode); }
       var predNode = { id: "P" + i + "|" + t.s.id + "|" + t.p.label + "|" + t.o.id, label: t.p.label, weight: 1, type: "pred" };
       g.nodes.push(predNode);
       g.links.push({ source: subjNode, target: predNode, weight: 1 });
       g.links.push({ source: predNode, target: objNode, weight: 1 });
-      g.triples.push({ s: subjNode, p: predNode, o: objNode, inf: !!t.inf, box: t.box, hl: !!t.hl, dim: !!t.dim });
+      g.triples.push({ s: subjNode, p: predNode, o: objNode, inf: !!t.inf, box: t.box, hl: !!t.hl, dim: !!t.dim, cls: t.cls });
       if (t.hl) { subjNode.hl = true; objNode.hl = true; }
     });
     g.nodes.forEach(function (n) { // keep earlier positions so the layout doesn't jump
@@ -43,7 +43,8 @@
     return { x: n.x + ux * k, y: n.y + uy * k };
   }
 
-  function create(el0) {
+  function create(el0, opts) {
+  opts = opts || {};
   var svg, force, graph, container, prevPos = {};
   function init(el) {
     container = d3.select(el);
@@ -75,19 +76,19 @@
     var anyHl = triples.some(function (t) { return t.hl; });
 
     // ==================== Marker ====================
-    svg.append("svg:defs").selectAll("marker").data(["end", "end-inf", "end-tbox", "end-hl"]).enter().append("svg:marker")
-      .attr("id", String).attr("class", function (d) { return d === "end" ? "" : d === "end-inf" ? "inf" : d === "end-hl" ? "hl" : "tbox"; }).attr("viewBox", "0 -5 10 10").attr("refX", 10).attr("refY", 0)
+    svg.append("svg:defs").selectAll("marker").data(["end", "end-inf", "end-tbox", "end-hl", "end-own", "end-reuse", "end-bg"]).enter().append("svg:marker")
+      .attr("id", String).attr("class", function (d) { return d === "end" ? "" : d === "end-inf" ? "inf" : d === "end-hl" ? "hl" : d === "end-own" ? "own" : d === "end-reuse" ? "reuse" : d === "end-bg" ? "bg" : "tbox"; }).attr("viewBox", "0 -5 10 10").attr("refX", 10).attr("refY", 0)
       .attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
       .append("svg:polyline").attr("points", "0,-5 10,0 0,5");
 
     // ==================== Links ====================
     var links = svg.selectAll(".link").data(graph.triples).enter().append("path")
-      .attr("marker-end", function (d) { return d.hl ? "url(#end-hl)" : d.inf ? "url(#end-inf)" : d.box === "t" ? "url(#end-tbox)" : "url(#end)"; })
-      .attr("class", function (d) { return "link" + (d.inf ? " inf" : d.box === "t" ? " tbox" : "") + (d.hl ? " hl" : "") + (d.dim ? " gdim" : ""); });
+      .attr("marker-end", function (d) { return d.hl ? "url(#end-hl)" : d.cls ? "url(#end-" + d.cls + ")" : d.inf ? "url(#end-inf)" : d.box === "t" ? "url(#end-tbox)" : "url(#end)"; })
+      .attr("class", function (d) { return "link" + (d.cls ? " " + d.cls : "") + (d.inf ? " inf" : d.box === "t" ? " tbox" : "") + (d.hl ? " hl" : "") + (d.dim ? " gdim" : ""); });
 
     // ==================== Predicate labels ====================
     var linkTexts = svg.selectAll(".link-text").data(graph.triples).enter().append("text")
-      .attr("class", function (d) { return "link-text" + (d.inf ? " inf" : d.box === "t" ? " tbox" : "") + (d.hl ? " hl" : "") + (d.dim ? " gdim" : ""); }).text(function (d) { return d.p.label; });
+      .attr("class", function (d) { return "link-text" + (d.cls ? " " + d.cls : "") + (d.inf ? " inf" : d.box === "t" ? " tbox" : "") + (d.hl ? " hl" : "") + (d.dim ? " gdim" : ""); }).text(function (d) { return d.p.label; });
 
     // ==================== Nodes ====================
     var nodeData = filterNodesByType(graph.nodes, "node");
@@ -95,7 +96,7 @@
     nodes.each(function (d) {
       var g = d3.select(this);
       if (d.kind === "lit") g.append("rect").attr("class", "node lit").attr("rx", 4).attr("height", LIT_H).attr("y", -LIT_H / 2).attr("width", d.w).attr("x", -d.w / 2);
-      else g.append("circle").attr("class", "node " + d.kind).attr("r", NODE_R);
+      else g.append("circle").attr("class", "node " + d.kind + (d.ncls ? " " + d.ncls : "")).attr("r", NODE_R);
       g.append("title").text(d.label);
     });
     var nodeTexts = svg.selectAll(".node-text").data(nodeData).enter().append("text")
@@ -122,7 +123,7 @@
     });
 
     force.nodes(graph.nodes).links(graph.links)
-      .charge(-420).linkDistance(70).gravity(0.08).friction(0.85)
+      .charge(opts.charge || -420).linkDistance(opts.linkDistance || 70).gravity(opts.gravity || 0.08).friction(0.85)
       .start();
     // pre-settle a few steps for new graphs
     if (!resized) for (var i = 0; i < 40; i++) force.tick();

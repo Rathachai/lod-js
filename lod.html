@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semantic Web Lab · Why Linked Open Data?</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="sh-logo" href="index.html" aria-label="Semantic Web Lab"><img src="assets/logo.svg" alt="Logo" width="52" height="28" style="object-fit:contain"></a>
+  <div class="sh-title">
+    <a class="sh-hub" href="index.html">Semantic Web Lab</a>
+    <span class="sh-sep">/</span><span class="sh-page">Why Linked Open Data?</span>
+  </div>
+  <nav class="sh-nav"><a href="beginner/index.html">Beginner</a><a href="intermediate/index.html">Intermediate</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Why <span>Linked Open Data?</span></h1>
+    <p class="lead">Linked Open Data connects data from different places by giving things <b>web addresses</b> and <b>shared words</b>. Follow five short steps: what a knowledge graph is, what happens when data is combined, how open data is rated, how fast it has grown, and why it helps AI agents.</p>
+  </section>
+
+  <div class="nav" id="lodTabs" role="tablist" aria-label="Steps"></div>
+
+  <section class="lod-tab" id="t1" hidden>
+    <div class="card">
+      <div class="st-head"><span class="st-n">1</span><h2 class="st-t">What is a knowledge graph?</h2></div>
+      <div class="st-why"><p>A <b>knowledge graph</b> states facts as <i>thing &rarr; relation &rarr; thing</i>. The same three facts about a hotel can be written in three ways. Pick one and see what a computer can do with it.</p></div>
+      <div class="seg lod-modes" id="kgSeg" role="group" aria-label="Way of writing">
+        <button data-m="text" class="on">1 · Text only</button><button data-m="own">2 · URLs, own words</button><button data-m="reuse">3 · URLs, shared vocabulary</button>
+      </div>
+      <div class="lod-kg">
+        <div class="lod-kg-l">
+          <h3 class="card-t" id="kgTitle"></h3>
+          <p class="small" id="kgText"></p>
+          <pre class="snip" id="kgCode"></pre>
+          <h3 class="card-t" style="margin-top:12px">What can a computer tell?</h3>
+          <ul class="lod-checks" id="kgChecks"></ul>
+        </div>
+        <div class="lod-kg-r">
+          <div class="dropzone lod-kgbox"><div id="kgGraph" class="panel-body"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lod-tab" id="t2" hidden>
+    <p class="lod-intro">Three websites describe places in Bangkok. Add their graphs to the big graph and see what happens when they use <b>their own words</b> and when they use <b>shared vocabulary</b>. The purple part is data already published on the web.</p>
+  <div class="lod-grid">
+    <div class="lod-left">
+      <section class="card lod-grp own">
+        <div class="lod-gh"><h3 class="card-t"><span class="lod-dot own"></span>A · Their own words</h3>
+          <div class="lod-gtools"><button class="btn ghost" id="addOwn" type="button">Add all</button><button class="btn ghost" id="rmOwn" type="button">Remove all</button></div></div>
+        <p class="small">Every site invented its own classes and properties.</p>
+        <div id="grpOwn"></div>
+      </section>
+      <section class="card lod-grp reuse">
+        <div class="lod-gh"><h3 class="card-t"><span class="lod-dot reuse"></span>B · Shared vocabulary</h3>
+          <div class="lod-gtools"><button class="btn ghost" id="addReuse" type="button">Add all</button><button class="btn ghost" id="rmReuse" type="button">Remove all</button></div></div>
+        <p class="small">Same data. Classes and properties come from <code>schema:</code> and the city from DBpedia.</p>
+        <div id="grpReuse"></div>
+      </section>
+    </div>
+
+    <div class="lod-right">
+      <section class="card graph-card">
+        <div class="gbar"><h3 class="card-t">The big graph</h3>
+          <div class="gb-grp"><button class="btn ghost" id="clearBtn" type="button" title="Take every added graph out (DBpedia stays)">Clear</button><button class="btn ghost" id="relayout" type="button" title="Re-layout the graph">&#8635;</button></div></div>
+        <div class="lod-stats">
+          <span class="lod-stat"><b id="stGraphs">0</b> graphs added</span>
+          <span class="lod-stat"><b id="stNodes">0</b> nodes</span>
+          <span class="lod-stat" id="stIslandsBox"><b id="stIslands">1</b> separate pieces</span>
+        </div>
+        <div class="dropzone lod-big"><div id="bigGraph" class="panel-body"></div></div>
+        <div class="legend lod-legend">
+          <span><i class="lg-line reuse"></i>Shared vocabulary</span><span><i class="lg-line own"></i>Own words</span>
+          <span><i class="lg-dot src-ht"></i>hotels.com</span><span><i class="lg-dot src-eat"></i>eatings.com</span><span><i class="lg-dot src-tat"></i>tourismthailand.org</span><span><i class="lg-dot src-db"></i>DBpedia (already published)</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-row"><h3 class="card-t">One question for all of it <span class="badge" id="qBadge">0 results</span></h3>
+          <div class="tools"><div class="seg" id="qSeg" role="group" aria-label="Question"><button data-q="places" class="on">What is in Bangkok?</button><button data-q="country">Which country?</button></div></div></div>
+        <pre class="snip" id="qCode"></pre>
+        <div id="qOut"></div>
+      </section>
+    </div>
+  </div>
+
+
+  <section class="card lod-sum">
+    <h3 class="card-t">Why it matters</h3>
+    <div class="lod-3">
+      <div><b>Connect</b><p>Data that uses the same names joins up by itself. No one has to merge files by hand.</p></div>
+      <div><b>Ask once</b><p>One question works on every source, because they all say <code>schema:name</code> and <code>schema:containedInPlace</code>.</p></div>
+      <div><b>Link out</b><p>Pointing at <code>dbr:Bangkok</code> gives you what DBpedia already knows, such as its country, for free.</p></div>
+    </div>
+    <p class="small" style="margin-bottom:0">The three websites and their data are made up for this demonstration. <code>schema:</code> is <a href="https://schema.org/" target="_blank" rel="noopener">schema.org</a> and <code>dbr:</code> is <a href="https://dbpedia.org/" target="_blank" rel="noopener">DBpedia</a>; the DBpedia part is simplified.</p>
+  </section>
+  </section>
+
+  <section class="lod-tab" id="t3" hidden>
+    <div class="card">
+      <div class="st-head"><span class="st-n">3</span><h2 class="st-t">5-star open data</h2></div>
+      <div class="st-why"><p>Tim Berners-Lee proposed a simple scale for how useful published open data is. Each star adds something. Here is one list of hotels in Bangkok at every level. <a href="https://5stardata.info/en/" target="_blank" rel="noopener">5stardata.info ↗</a></p></div>
+      <div class="lod-stars" id="starRow" role="tablist" aria-label="Stars"></div>
+      <div class="lod-star-body" id="starBody"></div>
+    </div>
+  </section>
+
+  <section class="lod-tab" id="t4" hidden>
+    <div class="card">
+      <div class="st-head"><span class="st-n">4</span><h2 class="st-t">How the Linked Open Data cloud has grown</h2></div>
+      <div class="st-why"><p>Since 2007 the community has kept a diagram, the <b>LOD cloud</b>, of datasets that publish linked data. Each point below is one published version of that diagram.</p></div>
+      <div class="card-row" style="margin:0 0 6px"><h3 class="card-t">Datasets in the LOD cloud <span class="badge" id="gNow"></span></h3>
+</div>
+      <div class="lod-chart" id="growth"></div>
+      <h3 class="card-t" style="margin-top:16px">The diagram itself <span class="badge" id="vNow"></span></h3>
+      <div class="lod-vers" id="vers" role="tablist" aria-label="Diagram versions"></div>
+      <figure class="lod-fig"><a id="vLink" href="#" target="_blank" rel="noopener"><img id="vImg" alt="" loading="lazy"></a>
+        <figcaption class="small">Each circle is a dataset and each line a link between datasets. Diagram from <a href="https://lod-cloud.net/" target="_blank" rel="noopener">lod-cloud.net ↗</a>, maintained by John P. McCrae (Insight Centre for Data Analytics), shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>. Click the picture to open it full size.</figcaption></figure>
+      <p class="small" style="margin:8px 0 0">Straight lines join the published versions, so the long gaps (for example 2011&ndash;2014) are not measured. A dataset counts when it is registered and meets the inclusion rules, which changed over the years. Numbers come from the history table on <a href="https://lod-cloud.net/" target="_blank" rel="noopener">lod-cloud.net ↗</a>.</p>
+    </div>
+  </section>
+
+  <section class="lod-tab" id="t5" hidden>
+    <div class="card">
+      <div class="st-head"><span class="st-n">5</span><h2 class="st-t">Why this helps LLMs and AI agents</h2></div>
+      <div class="st-why"><p>A language model is good with words but can <b>guess</b> facts and cannot be sure that two names mean the same thing. A 5-star knowledge graph gives an AI agent facts it can <b>look up, check and cite</b>. Step through one question to see how.</p></div>
+      <div class="lod-ag">
+        <div class="lod-ag-l">
+          <div class="lod-steps" id="agSteps" role="tablist" aria-label="Steps of the question"></div>
+          <div class="lod-agent" id="agBody"></div>
+        </div>
+        <div class="lod-ag-r">
+          <div class="dropzone lod-agbox"><div id="agGraph" class="panel-body"></div></div>
+          <div class="legend lod-legend"><span><i class="lg-line hlg"></i>Matched by the query</span><span><i class="lg-line reuse"></i>Shared vocabulary</span><span><i class="lg-dot src-db"></i>DBpedia</span><span class="dim">Press <b>2 · Query</b> to see which facts it uses.</span></div>
+        </div>
+      </div>
+      <p class="small" style="margin:8px 0 0">Illustration: the question, the query and the reply are written by hand for this demo. The graph answer is computed for real from the shared-vocabulary data in step 2.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="card-t">Follow the links: an agent explores the web of data</h3>
+      <p class="small" style="margin-top:0">Because the hotel uses <code>dbr:Bangkok</code>, an agent can open that address, then follow links into other datasets run by other organisations. Press <b>Play</b>.</p>
+      <div class="lod-ag">
+        <div class="lod-ag-l">
+          <div class="lod-xtools">
+            <button class="btn" id="xPlay" type="button">▶ Play</button><button class="btn ghost" id="xStep" type="button">Step →</button><button class="btn ghost" id="xReset" type="button">↺ Reset</button>
+            <div class="seg" id="xSeg" role="group" aria-label="Hotel data"><button data-m="shared" class="on">Shared: dbr:Bangkok</button><button data-m="own">Own: ht:bangkok</button></div>
+          </div>
+          <div class="lod-xstat"><span><b id="xHops">0</b> hops</span><span><b id="xDs">1</b> dataset<span id="xDsS"></span></span><span><b id="xTri">0</b> facts seen</span></div>
+          <ol class="lod-xlog" id="xLog"></ol>
+        </div>
+        <div class="lod-ag-r">
+          <div class="dropzone lod-agbox"><div id="xGraph" class="panel-body"></div></div>
+          <div class="legend lod-legend"><span><i class="lg-dot src-ht"></i>hotels.com</span><span><i class="lg-dot src-db"></i>DBpedia</span><span><i class="lg-dot src-wd"></i>Wikidata</span><span><i class="lg-dot src-gn"></i>GeoNames</span><span><i class="lg-dot cur"></i>Agent is here</span></div>
+        </div>
+      </div>
+      <p class="small" style="margin:8px 0 0">Simplified for the demo: the identifiers are real (Q1861 is Bangkok and Q869 is Thailand on Wikidata, 1609350 is Bangkok on GeoNames), but each dataset holds far more than the few facts shown, and the coordinates are rounded.</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="card-t">What the graph gives an agent</h3>
+      <p class="small" style="margin:0 0 8px">Click a card to see it in action.</p>
+      <div class="lod-ben" id="agBen"></div>
+      <div class="lod-wow" id="agWow" aria-live="polite"></div>
+      <p class="small" style="margin:10px 0 0"><b>Not a magic fix.</b> A graph does not make an agent always right: the query can still be wrong and the data can be out of date. What changes is that every answer can be <b>checked against its sources</b>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <a href="https://rathachai.github.io/" target="_blank" rel="noopener">Rathachai Chawuthai</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://github.com/SAIG-KMITL" target="_blank" rel="noopener">SAIG Lab</a>
+  <span class="sf-sep">&middot;</span>
+  <a href="https://www.ce.kmitl.ac.th/" target="_blank" rel="noopener">KMITL CE</a>
+  <span class="sf-sep">&middot;</span>
+  <span>Powered by Claude</span>
+</footer>
+
+<script src="https://d3js.org/d3.v3.min.js"></script>
+<script src="js/turtle.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/sparqlengine.js"></script>
+<script src="js/lod.js"></script>
+</body>
+</html>
